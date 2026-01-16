@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContaFolder Web</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script> <!-- SheetJS for Excel -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <!-- Icons -->
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="login-container">
+            <div class="login-card glass-panel">
+                <div class="login-header">
+                    <h1>ContaFolder Web</h1>
+                    <p>Inicia sesión para continuar</p>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Usuario</label>
+                        <input type="text" id="username" placeholder="admin" required class="input-glass">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" placeholder="•••••••" required class="input-glass">
+                    </div>
+                    <button type="submit" class="btn-primary">Entrar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Layout (Hidden by default) -->
+        <div id="main-layout" class="layout-container hidden">
+            <aside class="sidebar glass-panel">
+                <div class="sidebar-header">
+                    <h2>ContaFolder</h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#/dashboard" class="nav-link"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="#/ventas" class="nav-link"><i class="fas fa-shopping-cart"></i> Ventas</a>
+                    <a href="#/compras" class="nav-link"><i class="fas fa-shopping-bag"></i> Compras</a>
+                    <a href="#/ordenes" class="nav-link"><i class="fas fa-file-invoice"></i> Órdenes de Compra</a>
+                    <a href="#/contabilidad" class="nav-link"><i class="fas fa-calculator"></i> Contabilidad</a>
+                    <a href="#/balances" class="nav-link"><i class="fas fa-upload"></i> Subir Balance</a>
+                    <a href="#/reportes" class="nav-link"><i class="fas fa-chart-line"></i> Reportes</a>
+                    <a href="#/config" class="nav-link"><i class="fas fa-cog"></i> Configuración</a>
+                </nav>
+                <div class="sidebar-footer">
+                    <button id="logout-btn" class="btn-text"><i class="fas fa-sign-out-alt"></i> Salir</button>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <header class="top-bar glass-panel">
+                    <div class="page-title">
+                        <h2 id="page-header-title">Dashboard</h2>
+                    </div>
+                    <div class="user-info">
+                        <span id="user-role-badge" class="badge">Admin</span>
+                        <span>Administrador</span>
+                    </div>
+                </header>
+
+                <div id="router-view" class="content-area">
+                    <!-- Content will be injected here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

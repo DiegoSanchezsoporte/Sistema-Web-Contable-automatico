@@ -1,0 +1,19 @@
+{
+  "name": "contafolder-web",
+  "version": "1.0.0",
+  "description": "Sistema Contable Web - Persistencia basada en Archivos",
+  "scripts": {
+    "build": "echo 'No build step required for static assets'",
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/functions": "^2.6.0",
+    "@supabase/supabase-js": "^2.39.3",
+    "octokit": "^3.1.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "typescript": "^5.3.3"
+  }
+}
